@@ -27,7 +27,7 @@ def accuracy(model, X, y):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model_dir", default="experiments/baseline", ...)
+    parser.add_argument("--model_dir", default="experiements/baseline", help="folder containing params.json; logs, checkpoints, and results go here")
     args = parser.parse_args()
     # params
     params = utils.Params(os.path.join(args.model_dir, "params.json"))
