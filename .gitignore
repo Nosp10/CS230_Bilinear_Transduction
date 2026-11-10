@@ -8,6 +8,7 @@ __pycache__/
 
 .venv/
 data/
+*.pth.tar
 features/
 *.npy
 *.pt
