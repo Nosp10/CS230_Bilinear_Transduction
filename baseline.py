@@ -1,83 +1,86 @@
 """Baseline using one layer of a ResNet on frozen pretrained weights (ResNet50-Imagenet)"""
 import argparse
+import copy
 import logging
 import os
+import time
 import numpy as np
 import torch
 import torch.nn as nn
-from torch.utils.data import TensorDataset, DataLoader
 import utils
+from bilinear import DEVICE, SPLITS, load_data, compute_metrics, timed, save_json, set_logger
+from experiments import summarize
 
-FEATURES_DIR = os.path.expanduser("~/features")
-SPLITS = ["train", "id_val", "val", "test"]
+MODEL_DIR = "experiements/baseline"
 
-# load each of the splits
-def load_split(split):
-    X = torch.from_numpy(np.load(os.path.join(FEATURES_DIR, f"{split}_features.npy"))).float()
-    y = torch.from_numpy(np.load(os.path.join(FEATURES_DIR, f"{split}_labels.npy"))).float()
-    return X, y
-
-# given a model and its inputs/outputs, output the acc
-def accuracy(model, X, y):
+def predict_proba(model, X):
     model.eval()
     with torch.no_grad():
-        probs = torch.sigmoid(model(X).squeeze(1))
-    preds = (probs > 0.5).float()
-    return (preds == y).float().mean().item() #one num
+        return torch.sigmoid(model(X).squeeze(1))
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--model_dir", default="experiements/baseline", help="folder containing params.json; logs, checkpoints, and results go here")
-    args = parser.parse_args()
-    # params
-    params = utils.Params(os.path.join(args.model_dir, "params.json"))
-    utils.set_logger(os.path.join(args.model_dir, "train.log"))
-    torch.manual_seed(params.seed) # https://docs.pytorch.org/docs/2.15/generated/torch.manual_seed.html
+def evaluate(model, data, splits=SPLITS):
+    return {split: compute_metrics(predict_proba(model, data[split][0]), data[split][1]) for split in splits}
+
+def train_baseline(params, data, model_dir):
+    os.makedirs(model_dir, exist_ok=True)
+    set_logger(os.path.join(model_dir, "train.log"))
     logging.info(f"Params: {params.dict}")
-
-    #get data next and normalize for training
-    data = {split: load_split(split) for split in SPLITS}
-    mean = data["train"][0].mean(dim=0)
-    std = data["train"][0].std(dim=0) + 1e-6
-    data = {split: ((X - mean) / std, y) for split, (X, y) in data.items()}
-
-    # set sets and start training epocjh
+    torch.manual_seed(params.seed)
     X_train, y_train = data["train"]
-    train_loader = DataLoader(TensorDataset(X_train, y_train), batch_size=params.batch_size, shuffle=True)
-
-    model = nn.Linear(2048, 1)
-    loss_function = nn.BCEWithLogitsLoss() # Binarhy cross entropy loss - apparenty more numerically stable?
-    optimizer = torch.optim.Adam(model.parameters(), lr = params.learning_rate)
+    model = nn.Linear(2048, 1).to(DEVICE)
+    loss_function = nn.BCEWithLogitsLoss()
+    optimizer = torch.optim.Adam(model.parameters(), lr=params.learning_rate)
     best_val_acc = -1.0
-
-    # main loop
+    epoch_times = []
     for epoch in range(1, params.num_epochs + 1):
+        start_time = time.time()
         model.train()
-        loss_avg = utils.RunningAverage()
-        # iterate through the training back prop and forward prop for this epoch
-        for x_batch, y_batch in train_loader:
-            output = model(x_batch).squeeze(1)
-            loss = loss_function(output, y_batch)
+        perm = torch.randperm(len(X_train), device=DEVICE)
+        for start in range(0, len(X_train), params.batch_size):
+            batch_idx = perm[start:start + params.batch_size]
+            loss = loss_function(model(X_train[batch_idx]).squeeze(1), y_train[batch_idx])
             optimizer.zero_grad()
             loss.backward()
             optimizer.step()
-            loss_avg.update(loss.item()) #running avg
-        accs = {split: accuracy(model, *data[split]) for split in ["train", "id_val", "val"]}
-        logging.info(f"epoch {epoch:2d} | loss {loss_avg():.4f} | train {accs['train']:.4f} | train-dev {accs['id_val']:.4f} | dev {accs['val']:.4f}")
-        
-        is_best = accs["val"] > best_val_acc
+        epoch_times.append(time.time() - start_time)
+        val_acc = evaluate(model, data, splits=["val"])["val"]["accuracy"]
+        logging.info(f"epoch {epoch:2d} | loss {loss.item():.4f} | dev {val_acc:.4f}")
+        is_best = val_acc > best_val_acc
         if is_best:
-            best_val_acc = accs["val"]
-            utils.save_dict_to_json({**accs, "epoch": epoch}, os.path.join(args.model_dir, "metrics_val_best.json"))
-        utils.save_checkpoint({"epoch": epoch,"state_dict": model.state_dict(), "optim_dict": optimizer.state_dict()}, is_best=is_best, checkpoint=args.model_dir) #fromutils
-        best = utils.load_checkpoint(os.path.join(args.model_dir, "best.pth.tar"), model)
-        results = {split: accuracy(model, *data[split]) for split in SPLITS}
-        results["best_epoch"] = best["epoch"]
-        # logs and final metrics saved via json
-        logging.info(f"Best epoch {best['epoch']} (chosen on dev):")
-        for split in SPLITS:
-            logging.info(f" {split:7s} {results[split]:.4f}")
-        utils.save_dict_to_json(results, os.path.join(args.model_dir, "metrics_final.json"))
+            best_val_acc = val_acc
+        utils.save_checkpoint({"epoch": epoch, "state_dict": model.state_dict()}, is_best=is_best, checkpoint=model_dir)
+
+    
+    best = utils.load_checkpoint(os.path.join(model_dir, "best.pth.tar"), model)
+    results = evaluate(model, data)
+    _, test_seconds = timed(lambda: predict_proba(model, data["test"][0]))
+    results["efficiency"] = {
+        "num_parameters": sum(p.numel() for p in model.parameters()),
+        "train_time_sec": sum(epoch_times),
+        "sec_per_epoch": float(np.mean(epoch_times)),
+        "test_inference_sec": test_seconds,
+        "test_patches_per_sec": len(data["test"][0]) / test_seconds,
+    }
+    results["best_epoch"] = best["epoch"]
+    save_json(results, os.path.join(model_dir, "metrics.json"))
+    return results
+
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
+    args = parser.parse_args()
+    base = utils.Params(os.path.join(MODEL_DIR, "params.json"))
+    data = load_data()
+    per_seed = {}
+    for seed in args.seeds:
+        params = copy.deepcopy(base)
+        params.seed = seed
+        per_seed[seed] = train_baseline(params, data, os.path.join(MODEL_DIR, f"seed_{seed}"))
+        print(f">> seed {seed}: dev {per_seed[seed]['val']['accuracy']:.4f} | test {per_seed[seed]['test']['accuracy']:.4f}")
+
+    summary = summarize(list(per_seed.values()))
+    save_json({"per_seed": {str(s): r for s, r in per_seed.items()}, "mean_std": summary}, os.path.join(MODEL_DIR, "baseline_results.json"))
+    for split in SPLITS:
+        acc = summary[split]["accuracy"]
+        print(f"   {split:7s} acc {100 * acc['mean']:.2f} +/- {100 * acc['std']:.2f}")
