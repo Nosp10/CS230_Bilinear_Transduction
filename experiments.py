@@ -5,7 +5,7 @@ import os
 import utils
 import bilinear
 
-OUT_DIR = "experiments"
+OUT_DIR = "experiements"
 BASE_PARAMS = os.path.join(OUT_DIR, "bilinear", "params.json")
 OPTIMAL_PARAMS = os.path.join(OUT_DIR, "optimal_params.json")
 TUNE_GRID = {

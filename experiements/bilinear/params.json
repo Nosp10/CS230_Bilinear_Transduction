@@ -1,0 +1,11 @@
+{
+    "learning_rate": 1e-3,
+    "num_epochs": 20,
+    "batch_size": 512,
+    "hidden_dim": 512,
+    "embed_dim": 128,
+    "dropout": 0.3,
+    "num_anchors": 8,
+    "seed": 0,
+    "in_dist": 1
+}

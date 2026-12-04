@@ -1,0 +1,403 @@
+{
+    "grid": {
+        "learning_rate": [
+            0.001,
+            0.0003
+        ],
+        "dropout": [
+            0.1,
+            0.3
+        ],
+        "embed_dim": [
+            64,
+            128
+        ]
+    },
+    "best_run": "learning_rate0.0003_dropout0.1_embed_dim128",
+    "runs": [
+        {
+            "run": "learning_rate0.001_dropout0.1_embed_dim64",
+            "settings": {
+                "learning_rate": 0.001,
+                "dropout": 0.1,
+                "embed_dim": 64
+            },
+            "results": {
+                "train": {
+                    "accuracy": 0.951275646686554,
+                    "precision": 0.9454346323845783,
+                    "recall": 0.9579496664244667,
+                    "f1": 0.9516510053021155,
+                    "auc": 0.9901791702046441
+                },
+                "id_val": {
+                    "accuracy": 0.9445768594741821,
+                    "precision": 0.9369001066477071,
+                    "recall": 0.9521315028901735,
+                    "f1": 0.9444543988532521,
+                    "auc": 0.9865061803769182
+                },
+                "val": {
+                    "accuracy": 0.8545725345611572,
+                    "precision": 0.8991228070175439,
+                    "recall": 0.7987623195049278,
+                    "f1": 0.845976453453089,
+                    "auc": 0.9209331719144102
+                },
+                "test": {
+                    "accuracy": 0.8799468278884888,
+                    "precision": 0.8768190298507462,
+                    "recall": 0.8840971618030898,
+                    "f1": 0.8804430550189094,
+                    "auc": 0.9467767917302135
+                },
+                "efficiency": {
+                    "device": "cpu",
+                    "num_parameters": 2163840,
+                    "train_time_sec": 164.20597314834595,
+                    "sec_per_epoch": 8.210298657417297,
+                    "test_inference_sec": 2.024486780166626,
+                    "test_patches_per_sec": 42012.62306736308,
+                    "peak_gpu_memory_mb": null
+                },
+                "best_epoch": 17
+            }
+        },
+        {
+            "run": "learning_rate0.001_dropout0.1_embed_dim128",
+            "settings": {
+                "learning_rate": 0.001,
+                "dropout": 0.1,
+                "embed_dim": 128
+            },
+            "results": {
+                "train": {
+                    "accuracy": 0.9474301934242249,
+                    "precision": 0.9399429821997961,
+                    "recall": 0.9560671114340445,
+                    "f1": 0.9479364850660004,
+                    "auc": 0.9868528204934166
+                },
+                "id_val": {
+                    "accuracy": 0.9426400661468506,
+                    "precision": 0.9335616842851238,
+                    "recall": 0.9518304431599229,
+                    "f1": 0.9426075549327688,
+                    "auc": 0.9849007143654394
+                },
+                "val": {
+                    "accuracy": 0.842911958694458,
+                    "precision": 0.8859224866189462,
+                    "recall": 0.787187714875086,
+                    "f1": 0.8336417973846294,
+                    "auc": 0.919556106454118
+                },
+                "test": {
+                    "accuracy": 0.878159761428833,
+                    "precision": 0.8763455958064215,
+                    "recall": 0.8805699908293555,
+                    "f1": 0.878452714669419,
+                    "auc": 0.9493313867984591
+                },
+                "efficiency": {
+                    "device": "cpu",
+                    "num_parameters": 2229504,
+                    "train_time_sec": 176.50941491127014,
+                    "sec_per_epoch": 8.825470745563507,
+                    "test_inference_sec": 2.1098461151123047,
+                    "test_patches_per_sec": 40312.89267533745,
+                    "peak_gpu_memory_mb": null
+                },
+                "best_epoch": 3
+            }
+        },
+        {
+            "run": "learning_rate0.001_dropout0.3_embed_dim64",
+            "settings": {
+                "learning_rate": 0.001,
+                "dropout": 0.3,
+                "embed_dim": 64
+            },
+            "results": {
+                "train": {
+                    "accuracy": 0.9440807104110718,
+                    "precision": 0.9270552817438138,
+                    "recall": 0.9641521897086994,
+                    "f1": 0.9452398992351978,
+                    "auc": 0.9887678430240587
+                },
+                "id_val": {
+                    "accuracy": 0.9388259649276733,
+                    "precision": 0.9194766268949219,
+                    "recall": 0.9605009633911368,
+                    "f1": 0.9395411844391437,
+                    "auc": 0.9859897009725296
+                },
+                "val": {
+                    "accuracy": 0.8515642881393433,
+                    "precision": 0.8734100176495648,
+                    "recall": 0.8223126289250515,
+                    "f1": 0.8470914617950003,
+                    "auc": 0.9235501794017358
+                },
+                "test": {
+                    "accuracy": 0.8727749586105347,
+                    "precision": 0.8625034299826214,
+                    "recall": 0.8869424130552355,
+                    "f1": 0.8745522206378463,
+                    "auc": 0.9431114835250041
+                },
+                "efficiency": {
+                    "device": "cpu",
+                    "num_parameters": 2163840,
+                    "train_time_sec": 184.49115586280823,
+                    "sec_per_epoch": 9.224557793140411,
+                    "test_inference_sec": 2.0328662395477295,
+                    "test_patches_per_sec": 41839.44735041827,
+                    "peak_gpu_memory_mb": null
+                },
+                "best_epoch": 14
+            }
+        },
+        {
+            "run": "learning_rate0.001_dropout0.3_embed_dim128",
+            "settings": {
+                "learning_rate": 0.001,
+                "dropout": 0.3,
+                "embed_dim": 128
+            },
+            "results": {
+                "train": {
+                    "accuracy": 0.9429598450660706,
+                    "precision": 0.9211929388270315,
+                    "recall": 0.9689411453860889,
+                    "f1": 0.9444639390651812,
+                    "auc": 0.9875125525466142
+                },
+                "id_val": {
+                    "accuracy": 0.9378724694252014,
+                    "precision": 0.913972977595348,
+                    "recall": 0.9653179190751445,
+                    "f1": 0.9389440393569357,
+                    "auc": 0.9842728613307802
+                },
+                "val": {
+                    "accuracy": 0.8534551858901978,
+                    "precision": 0.8571180455045446,
+                    "recall": 0.8483268393307357,
+                    "f1": 0.8526997840172786,
+                    "auc": 0.9219976170256111
+                },
+                "test": {
+                    "accuracy": 0.8711171746253967,
+                    "precision": 0.8425690781619674,
+                    "recall": 0.9127848190561291,
+                    "f1": 0.8762726020903406,
+                    "auc": 0.9457682319405705
+                },
+                "efficiency": {
+                    "device": "cpu",
+                    "num_parameters": 2229504,
+                    "train_time_sec": 201.3255980014801,
+                    "sec_per_epoch": 10.066279900074004,
+                    "test_inference_sec": 2.109046220779419,
+                    "test_patches_per_sec": 40328.1820768098,
+                    "peak_gpu_memory_mb": null
+                },
+                "best_epoch": 13
+            }
+        },
+        {
+            "run": "learning_rate0.0003_dropout0.1_embed_dim64",
+            "settings": {
+                "learning_rate": 0.0003,
+                "dropout": 0.1,
+                "embed_dim": 64
+            },
+            "results": {
+                "train": {
+                    "accuracy": 0.9790732860565186,
+                    "precision": 0.9802612847049788,
+                    "recall": 0.9778849329546205,
+                    "f1": 0.9790716668926269,
+                    "auc": 0.9973312470241807
+                },
+                "id_val": {
+                    "accuracy": 0.964570939540863,
+                    "precision": 0.9645116587335061,
+                    "recall": 0.9638728323699421,
+                    "f1": 0.9641921397379912,
+                    "auc": 0.9932474142393211
+                },
+                "val": {
+                    "accuracy": 0.862078845500946,
+                    "precision": 0.8964738361149455,
+                    "recall": 0.818702727481091,
+                    "f1": 0.8558250973345312,
+                    "auc": 0.9323589268313772
+                },
+                "test": {
+                    "accuracy": 0.8878947496414185,
+                    "precision": 0.9295385897302364,
+                    "recall": 0.839419662802455,
+                    "f1": 0.8821835884889598,
+                    "auc": 0.9503445674278551
+                },
+                "efficiency": {
+                    "device": "cpu",
+                    "num_parameters": 2163840,
+                    "train_time_sec": 151.5021414756775,
+                    "sec_per_epoch": 7.575107073783874,
+                    "test_inference_sec": 2.036076545715332,
+                    "test_patches_per_sec": 41773.47859489148,
+                    "peak_gpu_memory_mb": null
+                },
+                "best_epoch": 18
+            }
+        },
+        {
+            "run": "learning_rate0.0003_dropout0.1_embed_dim128",
+            "settings": {
+                "learning_rate": 0.0003,
+                "dropout": 0.1,
+                "embed_dim": 128
+            },
+            "results": {
+                "train": {
+                    "accuracy": 0.9733464121818542,
+                    "precision": 0.9702734449336894,
+                    "recall": 0.9766761344870863,
+                    "f1": 0.9734642618482514,
+                    "auc": 0.9965084527933099
+                },
+                "id_val": {
+                    "accuracy": 0.9612336158752441,
+                    "precision": 0.9567344990153369,
+                    "recall": 0.9653179190751445,
+                    "f1": 0.9610070433088566,
+                    "auc": 0.9928834235773728
+                },
+                "val": {
+                    "accuracy": 0.8654881715774536,
+                    "precision": 0.8998808852109585,
+                    "recall": 0.8224845289938116,
+                    "f1": 0.8594437625362992,
+                    "auc": 0.9371261626598852
+                },
+                "test": {
+                    "accuracy": 0.8897053599357605,
+                    "precision": 0.9135805550009982,
+                    "recall": 0.8608413478496014,
+                    "f1": 0.8864271964551629,
+                    "auc": 0.9512384143315185
+                },
+                "efficiency": {
+                    "device": "cpu",
+                    "num_parameters": 2229504,
+                    "train_time_sec": 156.66353845596313,
+                    "sec_per_epoch": 7.833176922798157,
+                    "test_inference_sec": 2.104443311691284,
+                    "test_patches_per_sec": 40416.38923105246,
+                    "peak_gpu_memory_mb": null
+                },
+                "best_epoch": 18
+            }
+        },
+        {
+            "run": "learning_rate0.0003_dropout0.3_embed_dim64",
+            "settings": {
+                "learning_rate": 0.0003,
+                "dropout": 0.3,
+                "embed_dim": 64
+            },
+            "results": {
+                "train": {
+                    "accuracy": 0.9659366011619568,
+                    "precision": 0.966857263871241,
+                    "recall": 0.9650307153708964,
+                    "f1": 0.9659431261446508,
+                    "auc": 0.994355921923556
+                },
+                "id_val": {
+                    "accuracy": 0.9582538604736328,
+                    "precision": 0.95773884775149,
+                    "recall": 0.9579118497109826,
+                    "f1": 0.9578253409193533,
+                    "auc": 0.991691048029413
+                },
+                "val": {
+                    "accuracy": 0.8586695194244385,
+                    "precision": 0.8985165849621188,
+                    "recall": 0.8086752234700894,
+                    "f1": 0.8512319430622154,
+                    "auc": 0.9335769692965911
+                },
+                "test": {
+                    "accuracy": 0.8890587091445923,
+                    "precision": 0.925761045778544,
+                    "recall": 0.8459566863404425,
+                    "f1": 0.8840615324126406,
+                    "auc": 0.9529818690031033
+                },
+                "efficiency": {
+                    "device": "cpu",
+                    "num_parameters": 2163840,
+                    "train_time_sec": 173.74930143356323,
+                    "sec_per_epoch": 8.687465071678162,
+                    "test_inference_sec": 2.0402374267578125,
+                    "test_patches_per_sec": 41688.28533606564,
+                    "peak_gpu_memory_mb": null
+                },
+                "best_epoch": 8
+            }
+        },
+        {
+            "run": "learning_rate0.0003_dropout0.3_embed_dim128",
+            "settings": {
+                "learning_rate": 0.0003,
+                "dropout": 0.3,
+                "embed_dim": 128
+            },
+            "results": {
+                "train": {
+                    "accuracy": 0.9715411067008972,
+                    "precision": 0.9706873248722597,
+                    "recall": 0.9725146971398375,
+                    "f1": 0.9716001517826208,
+                    "auc": 0.9958198502185387
+                },
+                "id_val": {
+                    "accuracy": 0.9608462452888489,
+                    "precision": 0.9592792792792793,
+                    "recall": 0.9617052023121387,
+                    "f1": 0.9604907090023452,
+                    "auc": 0.9927162512468618
+                },
+                "val": {
+                    "accuracy": 0.8640556931495667,
+                    "precision": 0.8973669397710926,
+                    "recall": 0.8221407288562915,
+                    "f1": 0.858108310158189,
+                    "auc": 0.936163673634619
+                },
+                "test": {
+                    "accuracy": 0.8938674330711365,
+                    "precision": 0.9201575277178549,
+                    "recall": 0.8625814188633104,
+                    "f1": 0.8904397218210286,
+                    "auc": 0.9548856237408415
+                },
+                "efficiency": {
+                    "device": "cpu",
+                    "num_parameters": 2229504,
+                    "train_time_sec": 179.6247799396515,
+                    "sec_per_epoch": 8.981238996982574,
+                    "test_inference_sec": 2.1144800186157227,
+                    "test_patches_per_sec": 40224.54657939115,
+                    "peak_gpu_memory_mb": null
+                },
+                "best_epoch": 18
+            }
+        }
+    ]
+}
